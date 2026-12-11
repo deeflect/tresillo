@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+checkpoints/
+*.pt
+*.pth
+*.zip
+.DS_Store
+.colab-midi-work/
+
+# Local development brief
+/PROMPT.md

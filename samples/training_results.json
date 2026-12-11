@@ -1,0 +1,549 @@
+{
+  "environment": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA L4",
+    "amp_dtype": "torch.float16",
+    "torch_version": "2.14.1+cu130",
+    "smoke": false
+  },
+  "config": {
+    "vocab_size": 512,
+    "d_model": 256,
+    "n_layers": 6,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "d_ff": 1024,
+    "max_seq_len": 512,
+    "tie_word_embeddings": false,
+    "swiglu": true,
+    "use_subln": true,
+    "body_pack_mode": "ternary_5perbyte",
+    "head_bits": 4,
+    "head_group_size": 128,
+    "rope_theta": 10000.0,
+    "dropout": 0.08
+  },
+  "run_arguments": {
+    "data_root": "/content/monokernel_data",
+    "cache_dir": "/content/monokernel_cache",
+    "ckpt_dir": "checkpoints",
+    "metrics_out": "samples/training_results.json",
+    "seeds_out": "checkpoints/heldout_seeds.json",
+    "fp16_steps": 1800,
+    "qat_steps": 1800,
+    "batch_size": 32,
+    "p_groove": 0.35,
+    "fp16_lr": 0.0008,
+    "qat_lr": 0.0005,
+    "weight_decay": 0.05,
+    "dropout": 0.08,
+    "eval_every": 300,
+    "eval_max_windows": 384,
+    "maestro_train_max": 360,
+    "maestro_eval_max": 80,
+    "num_workers": 8,
+    "gen_samples": 8,
+    "seed": 42,
+    "amp_dtype": "fp16",
+    "smoke": false
+  },
+  "footprint": {
+    "total_params": 6171392,
+    "fp16_mb": 11.77099609375,
+    "packed_5perbyte_bytes": 1373774,
+    "packed_5perbyte_mb": 1.3101329803466797,
+    "packed_2bit_bytes": 1668668,
+    "packed_2bit_mb": 1.5913658142089844,
+    "body_fraction_pct_5pb": 90.1603972879362,
+    "vocab_fraction_pct_5pb": 9.839602712063792,
+    "working_set_mb_5pb": 2.8101329803466797,
+    "working_set_mb_2bit": 3.0913658142089844,
+    "ternary_zero_sparsity_pct": 32.20343695746528,
+    "apple_m4_slc_ms_per_32tok_bar": 0.17281648000000002,
+    "apple_a18_slc_ms_per_32tok_bar": 0.276506368
+  },
+  "datasets": {
+    "licenses": {
+      "groove": "CC-BY-4.0",
+      "maestro": "CC-BY-NC-SA-4.0"
+    },
+    "window_len": 512,
+    "maestro_train_shifts": [
+      -3,
+      0,
+      3
+    ],
+    "file_counts": {
+      "groove": {
+        "train": 897,
+        "validation": 124,
+        "test": 129
+      },
+      "maestro": {
+        "train": 360,
+        "validation": 80,
+        "test": 80
+      }
+    },
+    "windows": {
+      "groove_train": 12913,
+      "groove_validation": 452,
+      "groove_test": 445,
+      "maestro_train": 81372,
+      "maestro_validation": 2377,
+      "maestro_test": 2837
+    },
+    "non_pad_tokens": {
+      "groove_train": 6354716,
+      "groove_validation": 190660,
+      "groove_test": 189518,
+      "maestro_train": 41493956,
+      "maestro_validation": 1198748,
+      "maestro_test": 1433067
+    },
+    "archive_sha256": {
+      "groove": "651cbc524ffb891be1a3e46d89dc82a1cecb09a57c748c7b45b844c4841dcc1e",
+      "maestro": "70470ee253295c8d2c71e6d9d4a815189e35c89624b76d22fce5a019d5dde12c"
+    }
+  },
+  "stage1_fp16": {
+    "stage": "FP16",
+    "steps": 1800,
+    "best_step": 1800,
+    "best_val_balanced_nll": 1.4159983766898159,
+    "best_val_balanced_ppl": 4.120598322354068,
+    "elapsed_s": 279.20882058143616,
+    "tokens_seen": 28953611,
+    "history": [
+      {
+        "step": 300.0,
+        "lr": 0.0007899263001481286,
+        "qat_alpha": 0.0,
+        "train_loss": 2.6953686002890267,
+        "val_groove_nll": 1.1839165871291646,
+        "val_groove_ppl": 3.2671452361131026,
+        "val_maestro_nll": 2.199486750808401,
+        "val_maestro_ppl": 9.020382607053909,
+        "val_balanced_nll": 1.6917016689687827,
+        "val_balanced_ppl": 5.428710718260245,
+        "elapsed_s": 47.5704870223999,
+        "tok_per_sec": 101357.02410886844
+      },
+      {
+        "step": 600.0,
+        "lr": 0.0006813073455637762,
+        "qat_alpha": 0.0,
+        "train_loss": 1.6577675934632619,
+        "val_groove_nll": 1.0193038216746235,
+        "val_groove_ppl": 2.771264797755849,
+        "val_maestro_nll": 2.066556241267072,
+        "val_maestro_ppl": 7.897578877251416,
+        "val_balanced_nll": 1.5429300314708478,
+        "val_balanced_ppl": 4.678277709801654,
+        "elapsed_s": 93.78462386131287,
+        "tok_per_sec": 102959.25496570871
+      },
+      {
+        "step": 900.0,
+        "lr": 0.0004867119043542779,
+        "qat_alpha": 0.0,
+        "train_loss": 1.536940550406774,
+        "val_groove_nll": 0.9850775250985007,
+        "val_groove_ppl": 2.678019490098377,
+        "val_maestro_nll": 2.0126829031868567,
+        "val_maestro_ppl": 7.483367589617568,
+        "val_balanced_nll": 1.4988802141426787,
+        "val_balanced_ppl": 4.476673347092276,
+        "elapsed_s": 140.0572304725647,
+        "tok_per_sec": 103406.48569969395
+      },
+      {
+        "step": 1200.0,
+        "lr": 0.0002701666203645135,
+        "qat_alpha": 0.0,
+        "train_loss": 1.4702485684553783,
+        "val_groove_nll": 0.9413659008198804,
+        "val_groove_ppl": 2.5634804881946316,
+        "val_maestro_nll": 1.9688848075139984,
+        "val_maestro_ppl": 7.16268426107146,
+        "val_balanced_nll": 1.4551253541669393,
+        "val_balanced_ppl": 4.285020577121593,
+        "elapsed_s": 186.395281791687,
+        "tok_per_sec": 103540.88802295389
+      },
+      {
+        "step": 1500.0,
+        "lr": 0.00010292017078920949,
+        "qat_alpha": 0.0,
+        "train_loss": 1.4146563148498534,
+        "val_groove_nll": 0.9156531439432067,
+        "val_groove_ppl": 2.4984065382126124,
+        "val_maestro_nll": 1.9367244179285559,
+        "val_maestro_ppl": 6.935994301733727,
+        "val_balanced_nll": 1.4261887809358813,
+        "val_balanced_ppl": 4.162803564000704,
+        "elapsed_s": 232.74829053878784,
+        "tok_per_sec": 103651.56257068011
+      },
+      {
+        "step": 1800.0,
+        "lr": 4.0000714534464464e-05,
+        "qat_alpha": 0.0,
+        "train_loss": 1.3917972067991893,
+        "val_groove_nll": 0.9061273266342086,
+        "val_groove_ppl": 2.4747201690890015,
+        "val_maestro_nll": 1.9258694267454233,
+        "val_maestro_ppl": 6.861111307157457,
+        "val_balanced_nll": 1.4159983766898159,
+        "val_balanced_ppl": 4.120598322354068,
+        "elapsed_s": 279.15302777290344,
+        "tok_per_sec": 103719.49475523633
+      }
+    ]
+  },
+  "stage2_qat_158": {
+    "stage": "QAT1.58",
+    "steps": 1800,
+    "best_step": 1800,
+    "best_val_balanced_nll": 1.380769655594979,
+    "best_val_balanced_ppl": 3.9779621103796505,
+    "elapsed_s": 385.644882440567,
+    "tokens_seen": 28958889,
+    "history": [
+      {
+        "step": 300.0,
+        "lr": 0.0004904066363955829,
+        "qat_alpha": 1.0,
+        "train_loss": 1.4320212451616923,
+        "val_groove_nll": 0.9687212781242212,
+        "val_groove_ppl": 2.6345734178384927,
+        "val_maestro_nll": 1.9743546814143922,
+        "val_maestro_ppl": 7.201970588443934,
+        "val_balanced_nll": 1.4715379797693067,
+        "val_balanced_ppl": 4.3559293231604475,
+        "elapsed_s": 72.10992884635925,
+        "tok_per_sec": 66918.63488426717
+      },
+      {
+        "step": 600.0,
+        "lr": 0.00041751163757616186,
+        "qat_alpha": 1.0,
+        "train_loss": 1.4257863978544871,
+        "val_groove_nll": 0.9335569333235072,
+        "val_groove_ppl": 2.5435403098163394,
+        "val_maestro_nll": 1.9523011628515126,
+        "val_maestro_ppl": 7.044880359309524,
+        "val_balanced_nll": 1.4429290480875099,
+        "val_balanced_ppl": 4.233076561053106,
+        "elapsed_s": 134.77007579803467,
+        "tok_per_sec": 71689.05962833103
+      },
+      {
+        "step": 900.0,
+        "lr": 0.0002946078067503587,
+        "qat_alpha": 1.0,
+        "train_loss": 1.3933396033445995,
+        "val_groove_nll": 0.9116917594254687,
+        "val_groove_ppl": 2.488528966579825,
+        "val_maestro_nll": 1.9230306399864148,
+        "val_maestro_ppl": 6.8416616949389955,
+        "val_balanced_nll": 1.4173611997059417,
+        "val_balanced_ppl": 4.1262177968928535,
+        "elapsed_s": 197.4582724571228,
+        "tok_per_sec": 73366.76665772896
+      },
+      {
+        "step": 1200.0,
+        "lr": 0.0001607162418083942,
+        "qat_alpha": 1.0,
+        "train_loss": 1.3615134223302205,
+        "val_groove_nll": 0.8965278010781551,
+        "val_groove_ppl": 2.4510776894316084,
+        "val_maestro_nll": 1.90175817166386,
+        "val_maestro_ppl": 6.697659732104131,
+        "val_balanced_nll": 1.3991429863710076,
+        "val_balanced_ppl": 4.05172609399561,
+        "elapsed_s": 260.16628646850586,
+        "tok_per_sec": 74219.19750673564
+      },
+      {
+        "step": 1500.0,
+        "lr": 5.834656858675118e-05,
+        "qat_alpha": 1.0,
+        "train_loss": 1.3396158464749655,
+        "val_groove_nll": 0.888690021209002,
+        "val_groove_ppl": 2.431941771576639,
+        "val_maestro_nll": 1.8834388474698076,
+        "val_maestro_ppl": 6.576080160060511,
+        "val_balanced_nll": 1.3860644343394048,
+        "val_balanced_ppl": 3.9990803986026027,
+        "elapsed_s": 322.86931347846985,
+        "tok_per_sec": 74724.47827287504
+      },
+      {
+        "step": 1800.0,
+        "lr": 2.0000435023754034e-05,
+        "qat_alpha": 1.0,
+        "train_loss": 1.322457288901011,
+        "val_groove_nll": 0.8844148367798585,
+        "val_groove_ppl": 2.421566964890077,
+        "val_maestro_nll": 1.8771244744100997,
+        "val_maestro_ppl": 6.534687159615442,
+        "val_balanced_nll": 1.380769655594979,
+        "val_balanced_ppl": 3.9779621103796505,
+        "elapsed_s": 385.5883569717407,
+        "tok_per_sec": 75103.1209226122
+      }
+    ]
+  },
+  "test_nll_comparison": {
+    "fp16": {
+      "balanced_nll": 1.289162031339194,
+      "balanced_ppl": 3.6297436695673793,
+      "groove": {
+        "nll": 0.8730045374752741,
+        "perplexity": 2.394093201046908,
+        "bits_per_token": 1.2594793168891412,
+        "top1_acc": 0.682561761859176,
+        "top5_acc": 0.9660131272048362,
+        "num_tokens": 189073.0
+      },
+      "maestro": {
+        "nll": 1.7053195252031141,
+        "perplexity": 5.503143779449848,
+        "bits_per_token": 2.4602560221416545,
+        "top1_acc": 0.4651762303965096,
+        "top5_acc": 0.8387105570432728,
+        "num_tokens": 1430230.0
+      }
+    },
+    "ptq_158bit_zeroshot": {
+      "balanced_nll": 1.6725583743669894,
+      "balanced_ppl": 5.325775710752958,
+      "groove": {
+        "nll": 1.2332495304806212,
+        "perplexity": 3.432365008678819,
+        "bits_per_token": 1.7792029818030348,
+        "top1_acc": 0.5803049615756877,
+        "top5_acc": 0.9155828701083708,
+        "num_tokens": 189073.0
+      },
+      "maestro": {
+        "nll": 2.1118672182533578,
+        "perplexity": 8.263656939028163,
+        "bits_per_token": 3.0467803627900896,
+        "top1_acc": 0.3647560182627969,
+        "top5_acc": 0.7537039497143816,
+        "num_tokens": 1430230.0
+      }
+    },
+    "qat_158bit_4bithead": {
+      "balanced_nll": 1.249659680625273,
+      "balanced_ppl": 3.4891553282270573,
+      "groove": {
+        "nll": 0.8522919068048452,
+        "perplexity": 2.345015254055596,
+        "bits_per_token": 1.229597307337149,
+        "top1_acc": 0.6949432229879464,
+        "top5_acc": 0.9686734753243457,
+        "num_tokens": 189073.0
+      },
+      "maestro": {
+        "nll": 1.647027454445701,
+        "perplexity": 5.191524824173547,
+        "bits_per_token": 2.376158340736786,
+        "top1_acc": 0.4809946651937101,
+        "top5_acc": 0.8502052117491592,
+        "num_tokens": 1430230.0
+      }
+    },
+    "exported_mkmd_binary": {
+      "balanced_nll": 1.2498472286228348,
+      "balanced_ppl": 3.4898097736900975,
+      "groove": {
+        "nll": 0.8525423629365377,
+        "perplexity": 2.345602651060407,
+        "bits_per_token": 1.2299586391563018,
+        "top1_acc": 0.6948956223257684,
+        "top5_acc": 0.9689220565601646,
+        "num_tokens": 189073.0
+      },
+      "maestro": {
+        "nll": 1.647152094309132,
+        "perplexity": 5.192171935445723,
+        "bits_per_token": 2.376338158049655,
+        "top1_acc": 0.4809394293225565,
+        "top5_acc": 0.8501450815603084,
+        "num_tokens": 1430230.0
+      }
+    }
+  },
+  "musical_generation_eval": {
+    "fp16": {
+      "groove": {
+        "groove_generated": {
+          "num_bars": 5.5,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.6210044258739846,
+          "distinct_8gram": 0.9278357172460183,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.995725281827873,
+          "adj_bar_groove_sim": 0.877531213561694,
+          "two_bar_groove_sim": 0.867840758462747,
+          "notes_per_bar_mean": 21.448213934898376,
+          "notes_per_bar_cv": 0.1989588038995862,
+          "backbeat_ratio": 0.9613095238095238,
+          "downbeat_ratio": 0.9291666666666667,
+          "unique_pitch_classes": 0.0
+        },
+        "groove_ground_truth": {
+          "num_bars": 5.75,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.5156493547898531,
+          "distinct_8gram": 0.8120729823544608,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9955108311240364,
+          "adj_bar_groove_sim": 0.8263490033646425,
+          "two_bar_groove_sim": 0.8269695689280827,
+          "notes_per_bar_mean": 20.64880931377411,
+          "notes_per_bar_cv": 0.2055835071951151,
+          "backbeat_ratio": 0.9154761904761906,
+          "downbeat_ratio": 0.8863095238095238,
+          "unique_pitch_classes": 0.0
+        },
+        "num_evaluated": {
+          "count": 8.0
+        }
+      },
+      "maestro": {
+        "maestro_generated": {
+          "num_bars": 7.0,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.9536094126381239,
+          "distinct_8gram": 0.9976541554959786,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9948047998148806,
+          "chord_tone_agreement": 0.8120495714333287,
+          "adj_bar_groove_sim": 0.5674645378952846,
+          "two_bar_groove_sim": 0.5768230055089272,
+          "notes_per_bar_mean": 16.442153453826904,
+          "notes_per_bar_cv": 0.35678864642977715,
+          "backbeat_ratio": 0.8529040404040404,
+          "downbeat_ratio": 0.7104797979797979,
+          "in_scale_ratio": 0.9525531703490977,
+          "pitch_range_p95_p05": 33.41875,
+          "mean_polyphony": 4.38168573999813,
+          "unique_pitch_classes": 9.125
+        },
+        "maestro_ground_truth": {
+          "num_bars": 7.625,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.9805348499791416,
+          "distinct_8gram": 0.9988598690062263,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9927188945156138,
+          "chord_tone_agreement": 0.7366139622643813,
+          "adj_bar_groove_sim": 0.49760262087977947,
+          "two_bar_groove_sim": 0.4414227567290744,
+          "notes_per_bar_mean": 16.107738137245178,
+          "notes_per_bar_cv": 0.4491287702694535,
+          "backbeat_ratio": 0.7851190476190477,
+          "downbeat_ratio": 0.593452380952381,
+          "in_scale_ratio": 0.9365839234397643,
+          "pitch_range_p95_p05": 36.1875,
+          "mean_polyphony": 5.503894380271207,
+          "unique_pitch_classes": 8.625
+        },
+        "num_evaluated": {
+          "count": 8.0
+        }
+      }
+    },
+    "qat_158bit_mkmd": {
+      "groove": {
+        "groove_generated": {
+          "num_bars": 5.375,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.6107339184344566,
+          "distinct_8gram": 0.9061945201043519,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9978043143297382,
+          "adj_bar_groove_sim": 0.8980346936732531,
+          "two_bar_groove_sim": 0.8768997376163801,
+          "notes_per_bar_mean": 22.428571462631226,
+          "notes_per_bar_cv": 0.15902039222419262,
+          "backbeat_ratio": 0.975,
+          "downbeat_ratio": 0.975,
+          "unique_pitch_classes": 0.0
+        },
+        "groove_ground_truth": {
+          "num_bars": 5.75,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.5156493547898531,
+          "distinct_8gram": 0.8120729823544608,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9955108311240364,
+          "adj_bar_groove_sim": 0.8263490033646425,
+          "two_bar_groove_sim": 0.8269695689280827,
+          "notes_per_bar_mean": 20.64880931377411,
+          "notes_per_bar_cv": 0.2055835071951151,
+          "backbeat_ratio": 0.9154761904761906,
+          "downbeat_ratio": 0.8863095238095238,
+          "unique_pitch_classes": 0.0
+        },
+        "num_evaluated": {
+          "count": 8.0
+        }
+      },
+      "maestro": {
+        "maestro_generated": {
+          "num_bars": 5.625,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.9454939722294469,
+          "distinct_8gram": 0.9972891566265061,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9943967088830402,
+          "chord_tone_agreement": 0.8221395167054196,
+          "adj_bar_groove_sim": 0.6589654551818966,
+          "two_bar_groove_sim": 0.6738911884526412,
+          "notes_per_bar_mean": 19.922321319580078,
+          "notes_per_bar_cv": 0.3160677086561918,
+          "backbeat_ratio": 0.8976190476190475,
+          "downbeat_ratio": 0.8142857142857143,
+          "in_scale_ratio": 0.9572442829603005,
+          "pitch_range_p95_p05": 35.71874999999999,
+          "mean_polyphony": 4.427682141707998,
+          "unique_pitch_classes": 9.125
+        },
+        "maestro_ground_truth": {
+          "num_bars": 7.625,
+          "unique_bar_ratio": 1.0,
+          "distinct_4gram": 0.9805348499791416,
+          "distinct_8gram": 0.9988598690062263,
+          "pos_monotonic_ratio": 1.0,
+          "note_syntax_valid_ratio": 0.9927188945156138,
+          "chord_tone_agreement": 0.7366139622643813,
+          "adj_bar_groove_sim": 0.49760262087977947,
+          "two_bar_groove_sim": 0.4414227567290744,
+          "notes_per_bar_mean": 16.107738137245178,
+          "notes_per_bar_cv": 0.4491287702694535,
+          "backbeat_ratio": 0.7851190476190477,
+          "downbeat_ratio": 0.593452380952381,
+          "in_scale_ratio": 0.9365839234397643,
+          "pitch_range_p95_p05": 36.1875,
+          "mean_polyphony": 5.503894380271207,
+          "unique_pitch_classes": 8.625
+        },
+        "num_evaluated": {
+          "count": 8.0
+        }
+      }
+    }
+  },
+  "latency_reference": {
+    "device": "cuda",
+    "gen_tokens": 32.0,
+    "median_ms_per_32tok_bar_pytorch_eager": 510.8064879999574,
+    "ms_per_token_pytorch_eager": 15.96270274999867
+  }
+}

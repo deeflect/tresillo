@@ -1,0 +1,23 @@
+Tresillo
+Copyright 2026 deeflect
+
+The software source is licensed under Apache License 2.0. The datasets and
+experiment artifacts have separate terms.
+
+Groove MIDI Dataset v1.0.0, by Google LLC, is licensed under CC BY 4.0.
+https://magenta.withgoogle.com/datasets/groove
+https://creativecommons.org/licenses/by/4.0/
+Gillick, Roberts, Engel, Eck, and Bamman, "Learning to Groove with Inverse
+Sequence Transformations," ICML 2019.
+
+MAESTRO v3.0.0, by Google LLC, is licensed under CC BY-NC-SA 4.0.
+https://magenta.withgoogle.com/datasets/maestro
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Hawthorne et al., "Enabling Factorized Piano Music Modeling and Generation
+with the MAESTRO Dataset," ICLR 2019.
+
+Training used the MIDI-only archives, with timing and velocity quantization
+during tokenization and pitch transposition of MAESTRO training performances.
+
+The demos start with original written prompts. The continuations and model
+checkpoints are provided for noncommercial research under CC BY-NC-SA 4.0.
